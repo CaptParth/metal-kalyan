@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MetalKraft - Professional Metal Work</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+      :root {
+        --bg: #080809;
+        --bg-soft: #0f1113;
+        --text: #eee;
+        --muted: #9aa0a6;
+        --accent-text: #000;
+        --accent: #ffb000;
+        --accent-soft: #ffd18a;
+        --radius: 18px;
+        --header-bg: rgba(0, 0, 0, 0.4);
+        --card-bg: var(--bg-soft);
+        --footer-bg: #f4f5f6;
+        --accent-foreground: #120800;
+        --line: rgba(255, 255, 255, 0.08);
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f6f7f9;
+        --bg-soft: #ffffff;
+        --text: #0d0f12;
+        --accent-text: #fff;
+        --muted: #5f63686e;
+        --accent: #ffb000;
+        --accent-soft: #ffd18a;
+        --header-bg: rgba(255, 255, 255, 0.4);
+        --card-bg: #ffffff;
+        --footer-bg: #0b0d10;
+        --accent-foreground: #1a1207;
+        --line: rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        padding-top: 92px; /* Add padding to prevent header overlap */
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        padding: 0 16px;
+        margin: 0 auto;
+        min-height: 55vh;
+        max-width: 1600px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .small {
+        font-size: 0.9rem;
+      }
+
+      .tiny {
+        font-size: 0.8rem;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .accent {
+        color: var(--accent);
+      }
+
+      .flex {
+        display: flex;
+      }
+
+      .between {
+        justify-content: space-between;
+      }
+
+      .vcenter {
+        align-items: center;
+      }
+
+      .w100 {
+        width: 100%;
+      }
+
+      .gap {
+        gap: 12px;
+      }
+
+      /* Grid layouts with proper responsive behavior */
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .grid4 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .grid2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 860px) {
+        .grid2 {
+          grid-template-columns: 1.1fr 1fr;
+          gap: 40px;
+        }
+        .grid3 {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+        }
+        .grid4 {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 20px;
+        }
+      }
+
+      /* Background texture */
+      .bg-noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+
+        mix-blend-mode: normal;
+        opacity: 0.9;
+      }
+
+      /* Header - Fixed positioning */
+      header.site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 92px;
+        display: flex;
+        align-items: center;
+        z-index: 1000;
+        background: var(--header-bg);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 0 24px;
+        transition: all 0.25s ease;
+      }
+
+      header.site-header[data-theme="light"] {
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+      }
+
+      .header-inner {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Progress Bar */
+      #progressWrap {
+        position: fixed;
+        top: 92px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        z-index: 999;
+        pointer-events: none;
+      }
+
+      #progressBar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+        transition: width 0.15s ease-out;
+      }
+
+      /* Brand */
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 900;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+      }
+
+      .brand:hover {
+        transform: scale(1.05);
+      }
+
+      .brand .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-foreground);
+        font-weight: 900;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Navigation */
+      nav.main-nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav.main-nav a {
+        color: var(--text);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.25s ease;
+      }
+
+      nav.main-nav a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        transition: width 0.25s ease;
+        z-index: -1;
+      }
+
+      nav.main-nav a:hover::before {
+        width: 100%;
+      }
+
+      .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        padding: 10px 16px;
+        border-radius: 14px;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(255, 176, 0, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .cta-quote:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(255, 176, 0, 0.35);
+      }
+
+      /* Mobile menu toggle */
+      .header-inner #menu {
+        display: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--text);
+        z-index: 1001;
+        font-size: 2rem;
+        position: relative;
+      }
+
+      .header-inner #menu:hover {
+        color: var(--accent);
+        transform: scale(1.1);
+      }
+
+      /* Mobile menu */
+      .menuBar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 120px 40px 40px 40px;
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        z-index: 9999;
+        color: var(--text);
+        overflow-y: auto;
+        transition: right 0.3s ease;
+      }
+
+      .menuBar.active {
+        right: 0;
+        display: flex;
+      }
+
+      .menuBar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        max-width: 300px;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .menuBar a {
+        color: var(--bg-soft);
+        font-size: 1.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 18px 25px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        text-align: center;
+        width: 100%;
+        border: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .menuBar a:hover {
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--accent);
+        transform: scale(1.05);
+      }
+
+      .menuBar .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        border-color: var(--accent);
+      }
+
+      .menuBar .cta-quote:hover {
+        background: var(--accent-soft) !important;
+      }
+
+      #closeMenu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 2.5rem;
+        color: #ffffff;
+        cursor: pointer;
+        z-index: 10001;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #closeMenu:hover {
+        color: var(--accent);
+        transform: rotate(90deg);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Mobile filters in menu */
+      .mobile-filters {
+        display: none;
+        width: 100%;
+        max-width: 300px;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .mobile-filters h3 {
+        color: var(--text);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .mobile-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        width: 100%;
+      }
+
+      .mobile-pill {
+        padding: 12px 16px;
+        border-radius: 20px;
+        border: 2px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--bg-soft);
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile-pill.active,
+      .mobile-pill:hover {
+        border-color: var(--accent);
+        background: rgba(255, 176, 0, 0.15);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* Desktop Gallery filters */
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 32px;
+        justify-content: center;
+      }
+
+      .pill {
+        padding: 10px 18px;
+        border-radius: 25px;
+        border: 2px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .pill.active,
+      .pill:hover {
+        border-color: var(--accent);
+        background: rgba(255, 176, 0, 0.15);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      /* Gallery Grid - Fixed layout */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        width: 100%;
+      }
+
+      .tile {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--card-bg);
+        box-shadow: var(--shadow);
+        transition: all 0.4s ease;
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tile:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 176, 0, 0.3);
+      }
+
+      .tile img {
+        width: 100%;
+        height: 540px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .tile:hover img {
+        transform: scale(1.1);
+      }
+
+      .tile figcaption {
+        padding: 16px 20px;
+        font-size: 1rem;
+        color: var(--text);
+        font-weight: 600;
+        text-align: center;
+        background: var(--card-bg);
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60px;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        body {
+          padding-top: 92px;
+        }
+
+        nav.main-nav {
+          display: none;
+        }
+
+        .header-inner #menu {
+          display: inline;
+        }
+
+        .filters {
+          display: none; /* Hide desktop filters on mobile */
+        }
+
+        .mobile-filters {
+          display: block; /* Show mobile filters in menu */
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .tile {
+          min-height: 280px;
+        }
+
+        .tile img {
+          height: 400px;
+        }
+      }
+
+      @media (min-width: 640px) and (max-width: 860px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+        }
+
+        .tile {
+          min-height: 360px;
+        }
+
+        .tile img {
+          height: 500px;
+        }
+      }
+
+      /* Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      /* Loading states */
+      .tile img {
+        background: var(--bg-soft);
+      }
+
+      .tile img[src=""] {
+        background: linear-gradient(45deg, var(--bg-soft) 25%, transparent 25%),
+          linear-gradient(-45deg, var(--bg-soft) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, var(--bg-soft) 75%),
+          linear-gradient(-45deg, transparent 75%, var(--bg-soft) 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        position: relative;
+      }
+
+      .tile img[src=""]:after {
+        content: "Image Loading...";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .theme-toggle-float {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 52px;
+        height: 52px;
+        border: none;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--bg-soft);
+        color: var(--text);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        z-index: 99999;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          background 0.2s ease, color 0.2s ease;
+        backdrop-filter: blur(6px);
+      }
+
+      .theme-toggle-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 12px 40px rgba(255, 176, 0, 0.4);
+      }
+
+      .theme-toggle-float:active {
+        transform: scale(0.95);
+      }
+
+      .theme-toggle-float i {
+        font-size: 22px;
+        line-height: 1;
+        transition: all 0.4s ease;
+        position: absolute;
+      }
+
+      .theme-toggle-float .dark-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+
+      .theme-toggle-float .light-icon {
+        opacity: 0;
+        transform: rotate(180deg) scale(0.5);
+      }
+
+      :root[data-theme="light"] .theme-toggle-float .dark-icon {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0.5);
+      }
+
+      :root[data-theme="light"] .theme-toggle-float .light-icon {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+
+      @media (max-width: 768px) {
+        .theme-toggle-float {
+          bottom: 20px;
+          right: 20px;
+          width: 50px;
+          height: 50px;
+        }
+
+        .theme-toggle-float i {
+          font-size: 1.2rem;
+        }
+      }
+      .svc-section {
+        padding-top: 80px;
+      }
+      .svc-container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .svc-cta-band {
+        background: linear-gradient(
+          180deg,
+          rgba(208, 137, 46, 0.14),
+          rgba(208, 137, 46, 0.06)
+        );
+        border: 1px solid rgba(208, 137, 46, 0.25);
+        padding: 32px;
+        border-radius: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .svc-cta-band h3 {
+        margin: 0;
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .svc-cta-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.8rem 1.1rem;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-foreground);
+      }
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      /* footer */
+      .footer {
+        background: var(--footer-bg);
+        color: var(--bg-soft);
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .footer-container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 1024px) {
+        .svc-card {
+          grid-column: span 6;
+        }
+      }
+      @media (max-width: 640px) {
+        .svc-card {
+          grid-column: span 12;
+        }
+      }
+
+      @media (min-width: 860px) {
+        .footer-container {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .footer-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-brand {
+        font-weight: 900;
+        font-size: 1.2rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .footer-text {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .footer-heading {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .footer-links,
+      .footer-contact {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        color: var(--muted);
+      }
+      .footer-input {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 10px;
+        border-radius: 14px;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .footer-input::placeholder {
+        color: #8b8f96;
+      }
+      .footer-btn {
+        background: linear-gradient(180deg, #d0993f, #c9862c);
+        border: none;
+        border-radius: 16px;
+        padding: 10px 16px;
+        font-weight: 700;
+        color: var(--accent-foreground);
+        cursor: pointer;
+      }
+      .footer-btn:hover {
+        transform: translateY(-1px);
+      }
+      .footer-bottom {
+        text-align: center;
+        font-size: 1rem;
+        color: var(--bg-soft);
+        padding: 0 60px;
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label='MetalKraft' class='brand' href='/'>
+          <div class="logo">
+            <img src="./metalkraft.png" alt="MetalKraft Logo" />
+          </div>
+          <div class="title">
+            METAL<span style="color: var(--accent)">KRAFT</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a class='nav-link' href='./'>Home</a>
+          <a class='nav-link' href='./about.html'>About</a>
+          <a class='nav-link' href='./service.html'>Services</a>
+          <a class="nav-link" href="#">Our work</a>
+          <a class="cta-quote nav-link" href="tel:+919935380579">
+            <i class="ri-phone-line"></i>Contact
+          </a>
+        </nav>
+        <i id="menu" class="ri-menu-3-line"></i>
+      </div>
+    </header>
+
+    <div id="menuBar" class="menuBar">
+      <i id="closeMenu" class="ri-close-line"></i>
+      <nav>
+        <a href='./'>Home</a>
+        <a href='./about.html'>About</a>
+        <a href='./service.html'>Services</a>
+        <a class="cta-quote nav-link" href="tel:+919935380579">
+          <i class="ri-phone-line"></i>Contact
+        </a>
+      </nav>
+
+      <!-- Mobile filters section inside menu -->
+      <div class="mobile-filters">
+        <h3>Filter Projects</h3>
+        <div class="mobile-filter-grid">
+          <button class="mobile-pill active" data-filter="all">
+            All Projects
+          </button>
+          <button class="mobile-pill" data-filter="grills">
+            Window Grills
+          </button>
+          <button class="mobile-pill" data-filter="gates">Metal Frames</button>
+          <button class="mobile-pill" data-filter="shutters">
+            Rolling Shutters
+          </button>
+          <button class="mobile-pill" data-filter="stairs">
+            SS & MS Railing
+          </button>
+          <button class="mobile-pill" data-filter="grills">
+            Boundary Railing
+          </button>
+          <button class="mobile-pill" data-filter="gates">
+            Collapsible Gates
+          </button>
+          <button class="mobile-pill" data-filter="shutters">
+            Window Grill
+          </button>
+          <button class="mobile-pill" data-filter="stairs">Iron Gates</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="progressWrap"><div id="progressBar"></div></div>
+    <div class="bg-noise"></div>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <!-- Desktop filters - hidden on mobile -->
+          <div class="filters">
+            <button class="pill active" data-filter="all">All Projects</button>
+            <button class="pill" data-filter="grills">
+              Invisible Window Grill
+            </button>
+            <button class="pill" data-filter="gates">
+              Metal Bed Frames and Sofa
+            </button>
+            <button class="pill" data-filter="shutters">
+              Rolling Shutters
+            </button>
+            <button class="pill" data-filter="stairs">SS & MS Railing</button>
+            <button class="pill" data-filter="grills">
+              Boundary Wall Railing
+            </button>
+            <button class="pill" data-filter="gates">Collapsible Gates</button>
+            <button class="pill" data-filter="shutters">Window Grill</button>
+            <button class="pill" data-filter="stairs">Iron Gates</button>
+          </div>
+
+          <div class="gallery-grid">
+            <figure class="tile reveal" data-tag="grills">
+              <img src="./Assets/bg.webp" alt="image" />
+              <figcaption>Balaji Gopal</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="shutters">
+              <img src="./Assets/bv.webp" alt="image" />
+              <figcaption>Balaji Vasant</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bk.webp" alt="image" />
+              <figcaption>Balaji Kanha</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="stairs">
+              <img src="./Assets/bh.webp" alt="image" />
+              <figcaption>Balaji Heights</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="grills">
+              <img src="./Assets/bac.webp" alt="image" />
+              <figcaption>Balaji Aangan Complex</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/br2.webp" alt="image" />
+              <figcaption>Balaji Residency-2</figcaption>
+            </figure>
+
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/be.webp" alt="image" />
+              <figcaption>Balaji Emrald</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bc.jpg" alt="image" />
+              <figcaption>Balaji Classica</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/th.webp" alt="image" />
+              <figcaption>Trilok Heights</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bs.webp" alt="image" />
+              <figcaption>Balaji Sarvoday</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bgd.webp" alt="image" />
+              <figcaption>Balaji Govind</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/ba.webp" alt="image" />
+              <figcaption>Balaji Annex</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bvishant.webp" alt="image" />
+              <figcaption>Balaji Vishant</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bkrishna.webp" alt="image" />
+              <figcaption>Balaji Krishna</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/vsc.webp" alt="image" />
+              <figcaption>Venus Sky City</figcaption>
+            </figure>
+            <figure class="tile reveal" data-tag="gates">
+              <img src="./Assets/bsc.png" alt="image" />
+              <figcaption>Balaji Siddhivinayak Complex</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="svc-section" id="cta">
+        <div class="svc-container">
+          <div class="svc-cta-band">
+            <h3>Looking for reliable mental solutions?</h3>
+            <div class="svc-cta-actions">
+              <a class='btn btn-primary' href='./contact.html'> Get Quote</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        <div class="footer-bottom">
+          <h4>Visit us in Dombivli , Open Mon-Fri, 9:00 AM - 5:00 PM</h4>
+          <h4>© <span id="year"></span> MetalKraft. All rights reserved.</h4>
+        </div>
+      </footer>
+    </main>
+    <button
+      id="themeToggle"
+      class="theme-toggle-float"
+      aria-label="Toggle theme"
+    >
+      <i class="ri-sun-line light-icon"></i>
+      <i class="ri-moon-line dark-icon"></i>
+    </button>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const root = document.documentElement;
+
+      // Check for saved theme or default to dark
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      root.setAttribute("data-theme", savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = root.getAttribute("data-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        root.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+      });
+      // Mobile menu toggle
+      const menu = document.getElementById("menu");
+      const menuBar = document.getElementById("menuBar");
+      const closeMenu = document.getElementById("closeMenu");
+
+      menu.addEventListener("click", () => {
+        menuBar.classList.add("active");
+      });
+
+      closeMenu.addEventListener("click", () => {
+        menuBar.classList.remove("active");
+      });
+
+      // Close menu when clicking outside
+      menuBar.addEventListener("click", (e) => {
+        if (e.target === menuBar) {
+          menuBar.classList.remove("active");
+        }
+      });
+
+      // Gallery filter functionality for both desktop and mobile
+      function galleryFilter() {
+        const pills = document.querySelectorAll(".pill");
+        const mobilePills = document.querySelectorAll(".mobile-pill");
+        const tiles = document.querySelectorAll(".tile");
+
+        // Function to handle filter logic
+        function handleFilter(filterValue) {
+          // Update active state for both desktop and mobile pills
+          pills.forEach((p) => p.classList.remove("active"));
+          mobilePills.forEach((p) => p.classList.remove("active"));
+
+          // Set active state based on filter value
+          pills.forEach((p) => {
+            if (p.getAttribute("data-filter") === filterValue) {
+              p.classList.add("active");
+            }
+          });
+          mobilePills.forEach((p) => {
+            if (p.getAttribute("data-filter") === filterValue) {
+              p.classList.add("active");
+            }
+          });
+
+          // First, fade out all tiles
+          gsap.to(tiles, {
+            opacity: 0,
+            y: 20,
+            duration: 0.3,
+            ease: "power2.out",
+            onComplete: () => {
+              // After fade out, filter the tiles
+              tiles.forEach((tile) => {
+                const match =
+                  filterValue === "all" ||
+                  tile.getAttribute("data-tag") === filterValue;
+                tile.style.display = match ? "block" : "none";
+              });
+
+              // Get only visible tiles for fade in animation
+              const visibleTiles = Array.from(tiles).filter(
+                (tile) => tile.style.display !== "none"
+              );
+
+              // Reset position and fade in visible tiles
+              gsap.set(visibleTiles, { y: 30, opacity: 0 });
+              gsap.to(visibleTiles, {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: "power2.out",
+                stagger: 0.1,
+              });
+            },
+          });
+        }
+
+        // Desktop pills event listeners
+        pills.forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const tag = btn.getAttribute("data-filter");
+            handleFilter(tag);
+          })
+        );
+
+        // Mobile pills event listeners
+        mobilePills.forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const tag = btn.getAttribute("data-filter");
+            handleFilter(tag);
+            // Close mobile menu after filter selection
+            menuBar.classList.remove("active");
+          })
+        );
+      }
+
+      // Reveal animations
+      function revealOnScroll() {
+        const els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                gsap.to(entry.target, {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.8,
+                  ease: "power2.out",
+                });
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        els.forEach((el) => observer.observe(el));
+      }
+
+      // Progress bar
+      function updateProgressBar() {
+        const bar = document.getElementById("progressBar");
+        const max = document.body.scrollHeight - window.innerHeight;
+        const progress = max ? (window.scrollY / max) * 100 : 0;
+        if (bar) bar.style.width = progress + "%";
+      }
+
+      // Initialize everything
+      window.addEventListener("load", () => {
+        galleryFilter();
+        revealOnScroll();
+        updateProgressBar();
+        // Set current year in footer
+        const yearSpan = document.getElementById("year");
+        if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+      });
+
+      window.addEventListener("scroll", updateProgressBar, { passive: true });
+
+      // Entry animation
+      gsap.from(".brand", {
+        y: -20,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+    </script>
+  </body>
+</html>

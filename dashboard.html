@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MetalKraft Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        background: #f8fafc;
+        color: #334155;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background: #1e293b;
+        color: white;
+        padding: 2rem 1rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+      }
+
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: #1a1207;
+      }
+      .logo-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.2s;
+        margin-bottom: 0.5rem;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .main-content {
+        padding: 2rem;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #d0993f;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      .stat-label {
+        color: #64748b;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+      }
+
+      .filters {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .filter-select,
+      .filter-input {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.875rem;
+      }
+
+      .requests-table {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .table-header {
+        background: #f8fafc;
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 1rem 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      th {
+        background: #f8fafc;
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .status {
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .status-new {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .status-pending {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+
+      .status-contacted {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .status-completed {
+        background: #f3e8ff;
+        color: #7c3aed;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .btn {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.875rem;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .btn-primary {
+        background: #d0993f;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #b8832d;
+      }
+
+      .btn-secondary {
+        background: #f1f5f9;
+        color: #475569;
+      }
+
+      .btn-secondary:hover {
+        background: #e2e8f0;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        padding: 2rem;
+        overflow-y: auto;
+      }
+
+      .modal-content {
+        background: white;
+        max-width: 500px;
+        margin: 0 auto;
+        border-radius: 12px;
+        padding: 2rem;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .modal-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #64748b;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: #374151;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.875rem;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 2rem;
+        color: #64748b;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: #64748b;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      .refresh-btn {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.2s;
+      }
+
+      .refresh-btn:hover {
+        background: #e2e8f0;
+      }
+
+      @media (max-width: 768px) {
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .filters {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .table-container {
+          font-size: 0.875rem;
+        }
+
+        th,
+        td {
+          padding: 0.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-icon"><img src="./metalkraft.png" alt="" /></div>
+          <span>MetalKraft Admin</span>
+        </div>
+        <div class="nav-item active">
+          <i class="ri-mail-line"></i>
+          <span>Contact Requests</span>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="header">
+          <h1>Contact Requests</h1>
+          <button class="refresh-btn" onclick="loadRequests()">
+            <i class="ri-refresh-line"></i>
+            Refresh
+          </button>
+        </div>
+
+        <div class="stats" id="stats">
+          <!-- Stats will be loaded here -->
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <label>Status:</label>
+            <select
+              class="filter-select"
+              id="statusFilter"
+              onchange="applyFilters()"
+            >
+              <option value="">All</option>
+              <option value="new">New</option>
+              <option value="pending">Pending</option>
+              <option value="contacted">Contacted</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Service:</label>
+            <select
+              class="filter-select"
+              id="serviceFilter"
+              onchange="applyFilters()"
+            >
+              <option value="">All Services</option>
+              <option value="windows">Window & Balcony Grills</option>
+              <option value="shutters">Roller Shutters</option>
+              <option value="gates">Gates & Railings</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Search:</label>
+            <input
+              type="text"
+              class="filter-input"
+              id="searchFilter"
+              placeholder="Name, phone, email..."
+              onkeyup="applyFilters()"
+            />
+          </div>
+        </div>
+
+        <div class="requests-table">
+          <div class="table-header">
+            <span>All Requests</span>
+            <span id="totalCount">0</span>
+          </div>
+          <div class="table-container">
+            <div id="loadingState" class="loading">
+              <i
+                class="ri-loader-4-line"
+                style="animation: spin 1s linear infinite"
+              ></i>
+              <p>Loading requests...</p>
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none">
+              <i class="ri-inbox-line"></i>
+              <p>No requests found</p>
+            </div>
+            <table id="requestsTable" style="display: none">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Service</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="requestsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for viewing/editing requests -->
+    <div id="requestModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Request Details</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <form id="requestForm">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" id="modalName" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="text" class="form-input" id="modalPhone" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="modalEmail" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service</label>
+            <input type="text" class="form-input" id="modalService" readonly />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dimensions</label>
+            <input
+              type="text"
+              class="form-input"
+              id="modalDimensions"
+              readonly
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea
+              class="form-textarea"
+              id="modalDescription"
+              readonly
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="modalStatus">
+              <option value="new">New</option>
+              <option value="pending">Pending</option>
+              <option value="contacted">Contacted</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="updateRequestStatus()"
+            >
+              Update Status
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCeAfqb8XLPNQaHvkFVZYbJSkULxz9M5f4",
+        authDomain: "metalkraft-demo.firebaseapp.com",
+        databaseURL:
+          "https://metalkraft-demo-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "metalkraft-demo",
+        storageBucket: "metalkraft-demo.firebasestorage.app",
+        messagingSenderId: "654686367358",
+        appId: "1:654686367358:web:a5a82454b2943bd0a7722f",
+        measurementId: "G-LDCTZKVLJ0",
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+
+      let allRequests = [];
+      let currentRequestId = null;
+
+      // Load all requests
+      async function loadRequests() {
+        try {
+          document.getElementById("loadingState").style.display = "block";
+          document.getElementById("requestsTable").style.display = "none";
+          document.getElementById("emptyState").style.display = "none";
+
+          const snapshot = await db
+            .collection("contact_requests")
+            .orderBy("timestamp", "desc")
+            .get();
+
+          allRequests = [];
+          snapshot.forEach((doc) => {
+            allRequests.push({ id: doc.id, ...doc.data() });
+          });
+
+          updateStats();
+          applyFilters();
+
+          document.getElementById("loadingState").style.display = "none";
+        } catch (error) {
+          console.error("Error loading requests:", error);
+          document.getElementById("loadingState").innerHTML =
+            "<p>Error loading requests. Please refresh.</p>";
+        }
+      }
+
+      // Update statistics
+      function updateStats() {
+        const stats = {
+          total: allRequests.length,
+          new: allRequests.filter((r) => r.status === "new").length,
+          pending: allRequests.filter((r) => r.status === "pending").length,
+          contacted: allRequests.filter((r) => r.status === "contacted").length,
+          completed: allRequests.filter((r) => r.status === "completed").length,
+        };
+
+        document.getElementById("stats").innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${stats.total}</div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.new}</div>
+                    <div class="stat-label">New</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.pending}</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.contacted}</div>
+                    <div class="stat-label">Contacted</div>
+                </div>
+            `;
+      }
+
+      // Apply filters and render table
+      function applyFilters() {
+        const statusFilter = document.getElementById("statusFilter").value;
+        const serviceFilter = document.getElementById("serviceFilter").value;
+        const searchFilter = document
+          .getElementById("searchFilter")
+          .value.toLowerCase();
+
+        let filteredRequests = allRequests.filter((request) => {
+          const matchesStatus =
+            !statusFilter || request.status === statusFilter;
+          const matchesService =
+            !serviceFilter || request.service === serviceFilter;
+          const matchesSearch =
+            !searchFilter ||
+            request.name?.toLowerCase().includes(searchFilter) ||
+            request.phone?.includes(searchFilter) ||
+            request.email?.toLowerCase().includes(searchFilter);
+
+          return matchesStatus && matchesService && matchesSearch;
+        });
+
+        renderTable(filteredRequests);
+      }
+
+      // Render requests table
+      function renderTable(requests) {
+        const tbody = document.getElementById("requestsBody");
+        const table = document.getElementById("requestsTable");
+        const emptyState = document.getElementById("emptyState");
+        const totalCount = document.getElementById("totalCount");
+
+        totalCount.textContent = requests.length;
+
+        if (requests.length === 0) {
+          table.style.display = "none";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        table.style.display = "table";
+        emptyState.style.display = "none";
+
+        tbody.innerHTML = requests
+          .map(
+            (request) => `
+                <tr>
+                    <td>${formatDate(request.timestamp)}</td>
+                    <td><strong>${request.name}</strong></td>
+                    <td>
+                        <div>${request.phone}</div>
+                        ${
+                          request.email
+                            ? `<div style="font-size: 0.8em; color: #64748b;">${request.email}</div>`
+                            : ""
+                        }
+                    </td>
+                    <td>${getServiceName(request.service)}</td>
+                    <td><span class="status status-${request.status}">${
+              request.status
+            }</span></td>
+                    <td class="actions">
+                        <button class="btn btn-secondary" onclick="viewRequest('${
+                          request.id
+                        }')">
+                            <i class="ri-eye-line"></i>
+                        </button>
+                        <button class="btn btn-primary" onclick="callCustomer('${
+                          request.phone
+                        }')">
+                            <i class="ri-phone-line"></i>
+                        </button>
+                    </td>
+                </tr>
+            `
+          )
+          .join("");
+      }
+
+      // Helper functions
+      function formatDate(timestamp) {
+        if (!timestamp) return "N/A";
+        const date = timestamp.toDate
+          ? timestamp.toDate()
+          : new Date(timestamp);
+        return date.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function getServiceName(service) {
+        const services = {
+          windows: "Window & Balcony Grills",
+          shutters: "Roller Shutters",
+          gates: "Gates & Railings",
+        };
+        return services[service] || service;
+      }
+
+      // View request details
+      function viewRequest(requestId) {
+        const request = allRequests.find((r) => r.id === requestId);
+        if (!request) return;
+
+        currentRequestId = requestId;
+
+        document.getElementById("modalName").value = request.name || "";
+        document.getElementById("modalPhone").value = request.phone || "";
+        document.getElementById("modalEmail").value = request.email || "";
+        document.getElementById("modalService").value = getServiceName(
+          request.service
+        );
+        document.getElementById("modalDimensions").value =
+          request.dimensions || "";
+        document.getElementById("modalDescription").value =
+          request.description || "";
+        document.getElementById("modalStatus").value = request.status || "new";
+
+        document.getElementById("requestModal").style.display = "block";
+      }
+
+      // Update request status
+      async function updateRequestStatus() {
+        if (!currentRequestId) return;
+
+        const newStatus = document.getElementById("modalStatus").value;
+
+        try {
+          await db.collection("contact_requests").doc(currentRequestId).update({
+            status: newStatus,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+          });
+
+          // Update local data
+          const requestIndex = allRequests.findIndex(
+            (r) => r.id === currentRequestId
+          );
+          if (requestIndex !== -1) {
+            allRequests[requestIndex].status = newStatus;
+          }
+
+          updateStats();
+          applyFilters();
+          closeModal();
+
+          alert("Status updated successfully!");
+        } catch (error) {
+          console.error("Error updating status:", error);
+          alert("Error updating status. Please try again.");
+        }
+      }
+
+      // Call customer
+      function callCustomer(phone) {
+        window.open(`tel:${phone}`, "_self");
+      }
+
+      // Modal functions
+      function closeModal() {
+        document.getElementById("requestModal").style.display = "none";
+        currentRequestId = null;
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("requestModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // Add CSS animation
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+      document.head.appendChild(style);
+
+      // Load requests on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadRequests();
+
+        // Auto-refresh every 30 seconds
+        setInterval(loadRequests, 30000);
+      });
+    </script>
+  </body>
+</html>

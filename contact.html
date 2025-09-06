@@ -1,0 +1,1176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — MetalKraft</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+      :root {
+        --bg: #0b0d10;
+        --bg-soft: #0f1216;
+        --text: #e6e6e6;
+        --muted: #9aa0a6;
+        --line: rgba(255, 255, 255, 0.08);
+        --copper: #d0993f;
+        --copper-2: #ffbe55;
+        --accent: var(--copper);
+        --accent-soft: var(--copper-2);
+        --accent-foreground: #1a1207;
+        --radius: 18px;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        --header-bg: rgba(11, 13, 16, 0.85);
+      }
+
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --bg-soft: #f8f9fa;
+        --text: #1a1a1a;
+        --muted: #6b7280;
+        --line: rgba(0, 0, 0, 0.08);
+        --header-bg: rgba(255, 255, 255, 0.85);
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: "Montserrat";
+        color: var(--text);
+        background: var(--bg);
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        max-width: 1120px;
+        padding: 0 16px;
+        margin: 0 auto;
+      }
+      .section {
+        padding: 10px 0;
+      }
+      .center {
+        text-align: center;
+      }
+      .small {
+        font-size: 0.9rem;
+      }
+      .tiny {
+        font-size: 0.8rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--copper);
+      }
+      .flex {
+        display: flex;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .items-center {
+        align-items: center;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .grid4 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .vcenter {
+        align-items: center;
+      }
+      .w100 {
+        width: 100%;
+      }
+      .gap {
+        gap: 12px;
+      }
+
+      @media (min-width: 860px) {
+        .grid2 {
+          grid-template-columns: 1.1fr 1fr;
+          gap: 40px;
+        }
+        .grid3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .grid4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      /* Background texture */
+      .bg-noise {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background: radial-gradient(
+            1200px 800px at 20% 0%,
+            var(--bg-soft) 0%,
+            var(--bg) 40%,
+            var(--bg) 100%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 6px
+          );
+        mix-blend-mode: normal;
+        opacity: 0.9;
+        transition: background 0.3s ease;
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: scale(1.1);
+      }
+
+      /* Mobile menu button */
+      header.site-header {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 92px;
+        display: flex;
+        align-items: center;
+        z-index: 60;
+        background: var(--header-bg);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 1.2rem 2rem;
+        font-size: 1.1rem;
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+
+      header.site-header[data-theme="light"] {
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom-color: rgba(0, 0, 0, 0.06);
+      }
+
+      .header-inner {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Brand */
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 900;
+        transition: all 0.3s ease;
+      }
+
+      .brand:hover {
+        transform: scale(1.05);
+      }
+
+      .brand .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+        color: var(--accent-foreground);
+        font-weight: 900;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Navigation */
+      nav.main-nav {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      nav.main-nav a {
+        opacity: 1;
+        color: var(--text);
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.25s ease;
+      }
+
+      nav.main-nav a::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        transition: width 0.25s ease;
+      }
+
+      nav.main-nav a:hover::before {
+        width: 100%;
+      }
+
+      .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        padding: 10px 14px;
+        border-radius: 14px;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(208, 137, 46, 0.25);
+      }
+
+      /* Header icon */
+      .header-inner i {
+        display: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--text);
+        z-index: 1001;
+        font-size: 2rem;
+        position: relative;
+      }
+
+      .header-inner i:hover {
+        color: var(--accent);
+        transform: scale(1.1);
+      }
+
+      /* Mobile menu */
+      .menuBar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        backdrop-filter: blur(10px);
+        background: var(--bg);
+        padding: 120px 40px 40px 40px;
+        display: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        z-index: 9999;
+        color: var(--text);
+        overflow-y: auto;
+        transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .menuBar.open {
+        right: 0;
+        display: flex;
+      }
+
+      .menuBar nav {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        max-width: 300px;
+        align-items: center;
+      }
+
+      .menuBar a {
+        color: var(--text);
+        font-size: 1.5rem;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 18px 25px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        transform: translateX(50px);
+        opacity: 0;
+        text-align: center;
+        width: 100%;
+        border: 2px solid transparent;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .menuBar a:hover {
+        color: var(--accent) !important;
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--accent);
+        transform: translateX(0) scale(1.05);
+      }
+
+      .menuBar .cta-quote {
+        background: var(--accent) !important;
+        color: var(--accent-foreground) !important;
+        border-color: var(--accent);
+      }
+
+      .menuBar .cta-quote:hover {
+        background: var(--accent-soft) !important;
+      }
+
+      /* Close menu button */
+      #closeMenu {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        font-size: 2.5rem;
+        color: var(--text);
+        cursor: pointer;
+        z-index: 10001;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #closeMenu:hover {
+        color: var(--accent);
+        transform: rotate(90deg);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Progress Bar */
+      #progressWrap {
+        position: fixed;
+        top: 92px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        z-index: 70;
+        pointer-events: none;
+      }
+
+      #progressBar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+        transition: width 0.15s ease-out;
+      }
+
+      /* Responsive */
+      @media (max-width: 980px) {
+        header.site-header {
+          height: 72px;
+          padding: 0 20px;
+        }
+
+        #progressWrap {
+          top: 72px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav.main-nav {
+          display: none;
+        }
+
+        .header-inner i {
+          display: inline;
+        }
+      }
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 16px;
+        border: none;
+        background: linear-gradient(180deg, var(--copper), #c9862c);
+        color: #1a1207;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+        justify-content: center;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(208, 153, 63, 0.3);
+      }
+
+      /* Inputs */
+      .input {
+        width: 100%;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 12px 16px;
+        color: var(--text);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      .input:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .input::placeholder {
+        color: var(--muted);
+      }
+
+      /* Cards */
+      .card {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: var(--radius);
+        padding: 24px;
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Banner */
+      .banner {
+        padding: 90px 0 30px;
+      }
+      .banner h1 {
+        font-size: clamp(32px, 5vw, 56px);
+        margin: 0 0 16px;
+        font-weight: 900;
+      }
+
+      /* Contact */
+      .form {
+        display: grid;
+        gap: 16px;
+      }
+      .contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        color: var(--muted);
+        display: grid;
+        gap: 12px;
+        font-size: 1rem;
+      }
+      .contact-list li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .map {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 20px;
+      }
+      .map iframe {
+        width: 100%;
+        height: 280px;
+        border: 0;
+        filter: grayscale(0.3);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--line);
+        padding: 32px 0;
+        margin-top: 60px;
+      }
+
+      /* Reveal animation */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .floating-theme-toggle {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+        z-index: 1000;
+        backdrop-filter: blur(12px);
+      }
+
+      .floating-theme-toggle:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: scale(1.1);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      [data-theme="light"] .floating-theme-toggle {
+        background: var(--bg);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+      /* Desktop navigation visibility */
+      @media (min-width: 768px) {
+        nav.main-nav {
+          display: flex;
+        }
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      /* Mobile menu animations */
+      .menuBar a {
+        animation: slideInMenu 0.6s ease forwards;
+      }
+      .menuBar a:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .menuBar a:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .menuBar a:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .menuBar a:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .menuBar a:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes slideInMenu {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Light theme adjustments */
+      [data-theme="light"] .bg-noise {
+        background: radial-gradient(
+            1200px 800px at 20% 0%,
+            var(--bg-soft) 0%,
+            var(--bg) 40%,
+            var(--bg) 100%
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.02) 0px,
+            rgba(0, 0, 0, 0.02) 1px,
+            transparent 1px,
+            transparent 6px
+          );
+      }
+
+      [data-theme="light"] .input {
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      [data-theme="light"] .card {
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      [data-theme="light"] .menuBar {
+        background: var(--bg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-noise"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a aria-label='MetalKraft' class='brand' href='/'>
+          <div class="logo"><img src="./metalkraft.png" alt="" /></div>
+          <div class="title">
+            METAL<span style="color: var(--accent)">KRAFT</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a class='nav-link' href='./'>Home</a>
+          <a class='nav-link' href='./about.html'>About</a>
+          <a class='nav-link' href='./service.html'>Services</a>
+          <a class='nav-link' href='./our-work.html'>Our Work</a>
+          <a class="cta-quote nav-link" href="tel:+919935380579"
+            ><i class="ri-phone-line"></i>Contact</a
+          >
+        </nav>
+        <i id="menu" class="ri-menu-3-line"></i>
+      </div>
+    </header>
+
+    <div id="menuBar" class="menuBar">
+      <i id="closeMenu" class="ri-close-line"></i>
+      <nav>
+        <a href='./'>Home</a>
+        <a href='./about.html'>About</a>
+        <a href='./service.html'>Services</a>
+        <a href='./our-work.html'>Our Work</a>
+
+        <a class="cta-quote" href="tel:+919935380579"
+          ><i class="ri-phone-line"></i>Contact</a
+        >
+      </nav>
+    </div>
+
+    <div id="progressWrap"><div id="progressBar"></div></div>
+
+    <main data-scroll-container>
+      <section class="banner section">
+        <div class="container">
+          <h1>Contact</h1>
+          <p class="muted">
+            Tell us what you need. We'll visit your site and quote precisely.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container grid2">
+          <aside class="card reveal">
+            <h3>Reach us</h3>
+            <ul class="contact-list">
+              <li>📞 +91 99353 80579</li>
+              <li>✉️ info@metalkraft.co.in</li>
+              <li>📍 Dombivli, Maharashtra 421201</li>
+            </ul>
+            <div class="map">
+              <iframe
+                title="MetalKraft Location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60304.37886!2d73.0878!3d19.2183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7950b0c53c671%3A0x6c7b7e8c7d4f5e8f!2sDombivli%2C%20Maharashtra%20421201!5e0!3m2!1sen!2sin!4v1692345678901!5m2!1sen!2sin"
+              ></iframe>
+            </div>
+          </aside>
+          <form
+            class="card form reveal"
+            onsubmit="handleFormSubmit(event)"
+            id="contactForm"
+          >
+            <div class="grid2 gap">
+              <input class="input" name="name" placeholder="Name" required />
+              <input class="input" name="phone" placeholder="Phone" required />
+            </div>
+            <input
+              class="input"
+              name="email"
+              placeholder="Email (optional)"
+              type="email"
+            />
+            <select class="input" name="service" required>
+              <option value="">Service needed</option>
+              <option value="windows">Window & Balcony Grills</option>
+              <option value="shutters">Roller Shutters</option>
+              <option value="gates">Gates & Railings</option>
+            </select>
+            <input
+              class="input"
+              name="dimensions"
+              placeholder="Approx. width × height (ft)"
+            />
+            <textarea
+              class="input"
+              name="description"
+              placeholder="Tell us about your site, finish preference, timeline…"
+              rows="6"
+            ></textarea>
+            <button type="submit" class="btn" id="submitBtn">
+              <span>Send request</span>
+              <i
+                class="ri-loader-4-line"
+                style="display: none"
+                id="loadingIcon"
+              ></i>
+            </button>
+            <p class="tiny muted">
+              By submitting, you agree to be contacted about your request.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container tiny muted center">
+          © <span id="year"></span> MetalKraft
+        </div>
+      </footer>
+      <button
+        class="floating-theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle theme"
+      >
+        <i class="ri-sun-line" id="themeIcon"></i>
+      </button>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+    <script>
+      // Set current year
+      document.querySelector("#year").textContent = new Date().getFullYear();
+
+      // Theme functionality
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      let currentTheme = "dark";
+
+      // Load saved theme or default to dark
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      setTheme(savedTheme);
+
+      function setTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+
+        if (theme === "light") {
+          themeIcon.className = "ri-moon-line";
+        } else {
+          themeIcon.className = "ri-sun-line";
+        }
+
+        localStorage.setItem("theme", theme);
+      }
+
+      themeToggle.addEventListener("click", () => {
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+        setTheme(newTheme);
+      });
+
+      // Mobile menu functionality
+      const menuBtn = document.getElementById("menu");
+      const closeBtn = document.getElementById("closeMenu");
+      const menuBar = document.getElementById("menuBar");
+      let isMenuOpen = false;
+
+      function openMenu() {
+        isMenuOpen = true;
+        menuBar.classList.add("open");
+        menuBar.style.display = "flex";
+        document.body.style.overflow = "hidden";
+
+        // Animate menu items
+        const menuLinks = menuBar.querySelectorAll("nav a");
+        menuLinks.forEach((link, index) => {
+          setTimeout(() => {
+            link.style.opacity = "1";
+            link.style.transform = "translateX(0)";
+          }, index * 100);
+        });
+      }
+
+      function closeMenu() {
+        isMenuOpen = false;
+        menuBar.classList.remove("open");
+        document.body.style.overflow = "";
+
+        // Reset menu items
+        const menuLinks = menuBar.querySelectorAll("nav a");
+        menuLinks.forEach((link) => {
+          link.style.opacity = "0";
+          link.style.transform = "translateX(50px)";
+        });
+
+        setTimeout(() => {
+          menuBar.style.display = "none";
+        }, 400);
+      }
+
+      if (menuBtn && menuBar && closeBtn) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isMenuOpen) {
+            closeMenu();
+          } else {
+            openMenu();
+          }
+        });
+
+        closeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeMenu();
+        });
+
+        // Close menu when clicking on a link
+        menuBar.querySelectorAll("nav a").forEach((link) => {
+          link.addEventListener("click", closeMenu);
+        });
+
+        // Close menu when clicking outside
+        menuBar.addEventListener("click", (e) => {
+          if (e.target === menuBar) {
+            closeMenu();
+          }
+        });
+
+        // Close menu on escape key
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && isMenuOpen) {
+            closeMenu();
+          }
+        });
+      }
+      // Progress Bar
+      function updateProgressBar() {
+        const scrollTop =
+          window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+          scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        document.getElementById("progressBar").style.width =
+          Math.min(progress, 100) + "%";
+      }
+
+      window.addEventListener("scroll", updateProgressBar);
+      window.addEventListener("resize", updateProgressBar);
+
+      // Locomotive Scroll
+      const scrollContainer = document.querySelector("[data-scroll-container]");
+      let locoScroll = null;
+
+      if (scrollContainer) {
+        try {
+          locoScroll = new LocomotiveScroll({
+            el: scrollContainer,
+            smooth: true,
+            multiplier: 1,
+            class: "is-revealed",
+          });
+
+          locoScroll.on("scroll", (args) => {
+            const scrollY = args.scroll.y;
+            const limit = args.limit.y;
+            const progress = limit > 0 ? (scrollY / limit) * 100 : 0;
+            document.getElementById("progressBar").style.width =
+              Math.min(progress, 100) + "%";
+          });
+
+          // Update locomotive scroll on window resize
+          window.addEventListener("resize", () => {
+            locoScroll.update();
+          });
+        } catch (error) {
+          console.warn("Locomotive Scroll failed to initialize:", error);
+          // Fallback to regular scroll progress
+          window.addEventListener("scroll", updateProgressBar);
+        }
+      }
+
+      // GSAP Reveal animations
+      if (typeof gsap !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const reveals = document.querySelectorAll(".reveal");
+
+        reveals.forEach((element) => {
+          gsap.fromTo(
+            element,
+            {
+              opacity: 0,
+              y: 30,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: element,
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+      } else {
+        // Fallback intersection observer
+        const reveals = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+                entry.target.style.transition = "all 0.6s ease";
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+
+      // Form submission
+      function handleFormSubmit(event) {
+        event.preventDefault();
+
+        // Simple form validation
+        const form = event.target;
+        const inputs = form.querySelectorAll(
+          "input[required], select[required]"
+        );
+        let isValid = true;
+
+        inputs.forEach((input) => {
+          if (!input.value.trim()) {
+            isValid = false;
+            input.style.borderColor = "#ef4444";
+            setTimeout(() => {
+              input.style.borderColor = "";
+            }, 3000);
+          }
+        });
+
+        if (isValid) {
+          // Show success message
+          const submitBtn = form.querySelector(".btn");
+          const originalText = submitBtn.textContent;
+          submitBtn.textContent = "Sent! ✓";
+          submitBtn.style.background = "#10b981";
+
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+            submitBtn.style.background = "";
+            form.reset();
+          }, 3000);
+
+          alert("Thanks! We will contact you soon.");
+        } else {
+          alert("Please fill in all required fields.");
+        }
+      }
+
+      // Smooth scroll for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            if (locoScroll) {
+              locoScroll.scrollTo(target);
+            } else {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        });
+      });
+
+      // Header scroll effect
+      let lastScrollY = 0;
+      const header = document.querySelector(".site-header");
+
+      function handleHeaderScroll() {
+        const currentScrollY = window.pageYOffset;
+
+        if (currentScrollY > 100) {
+          header.style.background = "var(--header-bg)";
+          header.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.1)";
+        } else {
+          header.style.background = "var(--header-bg)";
+          header.style.boxShadow = "none";
+        }
+
+        // Hide header on scroll down, show on scroll up
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+          header.style.transform = "translateY(-100%)";
+        } else {
+          header.style.transform = "translateY(0)";
+        }
+
+        lastScrollY = currentScrollY;
+      }
+
+      window.addEventListener("scroll", handleHeaderScroll);
+
+      // Initialize animations on load
+      window.addEventListener("load", () => {
+        updateProgressBar();
+
+        // Animate header on load
+        gsap.fromTo(
+          ".site-header",
+          { y: -100, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }
+        );
+      });
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCeAfqb8XLPNQaHvkFVZYbJSkULxz9M5f4",
+        authDomain: "metalkraft-demo.firebaseapp.com",
+        databaseURL:
+          "https://metalkraft-demo-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "metalkraft-demo",
+        storageBucket: "metalkraft-demo.firebasestorage.app",
+        messagingSenderId: "654686367358",
+        appId: "1:654686367358:web:a5a82454b2943bd0a7722f",
+        measurementId: "G-LDCTZKVLJ0",
+      };
+
+      // Initialize Firebase
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const submitBtn = form.querySelector("#submitBtn");
+        const submitText = submitBtn.querySelector("span");
+        const loadingIcon = submitBtn.querySelector("#loadingIcon");
+
+        // Get form data
+        const formData = {
+          name: form.name.value.trim(),
+          phone: form.phone.value.trim(),
+          email: form.email.value.trim() || null,
+          service: form.service.value,
+          dimensions: form.dimensions.value.trim() || null,
+          description: form.description.value.trim() || null,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+          status: "new", // pending, contacted, completed
+        };
+
+        // Simple form validation
+        if (!formData.name || !formData.phone || !formData.service) {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitText.textContent = "Sending...";
+        loadingIcon.style.display = "inline-block";
+        loadingIcon.style.animation = "spin 1s linear infinite";
+
+        try {
+          // Add document to Firestore
+          await db.collection("contact_requests").add(formData);
+
+          // Success state
+          submitText.textContent = "Sent! ✓";
+          submitBtn.style.background = "#10b981";
+          loadingIcon.style.display = "none";
+
+          // Reset form after delay
+          setTimeout(() => {
+            form.reset();
+            submitBtn.disabled = false;
+            submitText.textContent = "Send request";
+            submitBtn.style.background = "";
+          }, 3000);
+
+          alert("Thanks! We received your request and will contact you soon.");
+        } catch (error) {
+          console.error("Error submitting form:", error);
+
+          // Error state
+          submitText.textContent = "Error - Try again";
+          submitBtn.style.background = "#ef4444";
+          loadingIcon.style.display = "none";
+
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitText.textContent = "Send request";
+            submitBtn.style.background = "";
+          }, 3000);
+
+          alert(
+            "Sorry, there was an error submitting your request. Please try again."
+          );
+        }
+      }
+
+      // Add CSS for loading animation
+      const style = document.createElement("style");
+      style.textContent = `
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+`;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
